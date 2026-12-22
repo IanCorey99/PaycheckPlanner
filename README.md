@@ -77,14 +77,35 @@ The goal is simple: make it easier to see where your money is going, plan ahead,
 
 ## 🖥️ Application Preview
 
-Screenshots of the application will be added here as the project develops.
+### 📊 Financial Dashboard
 
-Planned screenshots:
-- Dashboard
-- Paycheck Setup
-- Additional Income
-- Bill Management
-- Manual Allocations
+View projected income, scheduled bills, paycheck information, and financial progress in one place.
+
+![Paycheck Planner Dashboard](screenshots/dashboard.png)
+
+### 💵 Paycheck Setup
+
+Configure regular paycheck amounts, payment frequency, and scheduling information.
+
+![Paycheck Setup](screenshots/paycheck_setup.png)
+
+### ➕ Additional Income
+
+Manage bonuses, overtime, and other income outside your regular paycheck schedule.
+
+![Additional Income](screenshots/additional_income.png)
+
+### 🧾 Bill Management
+
+Organize recurring and one-time expenses, track due dates, and manage payment status.
+
+![Bill Management](screenshots/bills.png)
+
+### ⚙️ Manual Allocations
+
+Review and customize how available income is allocated toward upcoming bills.
+
+![Manual Allocations](screenshots/manual_allocations.png)
 
 ---
 
@@ -97,6 +118,13 @@ PaycheckPlanner/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── paycheck_setup.png
+│   ├── additional_income.png
+│   ├── bills.png
+│   └── manual_allocations.png
 │
 ├── core/
 │   ├── allocation_engine.py
@@ -195,9 +223,9 @@ To run the tests:
 python -m pytest -q
 ```
 
-**Current test status:** 64 tests passed during development.
+**Development test results: 64 tests passed.**
 
-The tests cover core functionality, including:
+The tests cover:
 
 - Paycheck scheduling
 - Bill management
@@ -229,7 +257,7 @@ This project was developed to combine practical financial planning with real-wor
 
 Key development areas include:
 
-- Object-oriented and modular Python development.
+- Modular Python development.
 - Database design and CRUD operations.
 - Financial forecasting and date calculations.
 - Allocation algorithms and business logic.
@@ -262,6 +290,8 @@ Potential future enhancements include:
 Associate's Degree in Computer Science
 
 GitHub: [@IanCorey99](https://github.com/IanCorey99)
+
+**Project Repository:** [PaycheckPlanner](https://github.com/IanCorey99/PaycheckPlanner)
 
 ---
 

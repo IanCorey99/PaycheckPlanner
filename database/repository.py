@@ -91,6 +91,39 @@ class Repository:
             status=status
         )
 
+    def delete_additional_income(self, income_id):
+        """
+        Delete an additional income event and its manual
+        allocation overrides.
+
+        Returns:
+            True if the income event was deleted.
+            False if the income event did not exist.
+        """
+
+        deleted = self.database.delete_income(income_id)
+
+        if not deleted:
+            return False
+
+        # Remove manual allocation overrides that reference
+        # this additional income event.
+        overrides = self.database.get_allocation_overrides()
+
+        for override in overrides:
+            if (
+                override["income_type"] == "additional"
+                and override["income_reference"] == str(income_id)
+            ):
+                self.database.delete_allocation_override(
+                    bill_id=override["bill_id"],
+                    bill_due_date=override["bill_due_date"],
+                    income_type=override["income_type"],
+                    income_reference=override["income_reference"]
+                )
+
+        return True
+
     # --------------------------------------------------
     # BILLS
     # --------------------------------------------------
@@ -136,6 +169,20 @@ class Repository:
             recurrence=recurrence,
             interval_months=interval_months
         )
+
+    def delete_bill(self, bill_id):
+        """
+        Delete a bill and its associated records.
+
+        The database automatically removes its payment history
+        and manual allocation overrides.
+
+        Returns:
+            True if the bill was deleted.
+            False if the bill did not exist.
+        """
+
+        return self.database.delete_bill(bill_id)
 
     # --------------------------------------------------
     # BILL PAYMENT STATUS

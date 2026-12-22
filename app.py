@@ -404,7 +404,9 @@ elif page == "Additional Income":
 
             with st.container(border=True):
 
-                col1, col2, col3 = st.columns(3)
+                col1, col2, col3, col4 = st.columns(
+                    [2, 1, 2, 1]
+                )
 
                 col1.write(f"**{income.description}**")
                 col2.write(format_money(income.amount))
@@ -414,9 +416,78 @@ elif page == "Additional Income":
                     f"{income.status.title()}"
                 )
 
+                col4.write("")
+
                 st.caption(
                     f"Income type: {income.income_type}"
                 )
+
+                confirmation_key = (
+                    f"confirm_delete_income_{income.id}"
+                )
+
+                if not st.session_state.get(
+                    confirmation_key, False
+                ):
+
+                    if st.button(
+                        "Delete",
+                        key=f"delete_income_{income.id}",
+                        type="secondary"
+                    ):
+
+                        st.session_state[confirmation_key] = True
+                        st.rerun()
+
+                else:
+
+                    st.warning(
+                        f"Are you sure you want to delete "
+                        f"'{income.description}'?"
+                    )
+
+                    st.caption(
+                        "This will also remove manual allocations "
+                        "that reference this additional income."
+                    )
+
+                    confirm_col, cancel_col = st.columns(2)
+
+                    if confirm_col.button(
+                        "Confirm Delete",
+                        key=f"confirm_income_{income.id}",
+                        type="primary"
+                    ):
+
+                        deleted = repository.delete_additional_income(
+                            income.id
+                        )
+
+                        st.session_state.pop(
+                            confirmation_key,
+                            None
+                        )
+
+                        if deleted:
+                            st.success("Additional income deleted!")
+                        else:
+                            st.error(
+                                "This income entry could not be found."
+                            )
+
+                        st.rerun()
+
+                    if cancel_col.button(
+                        "Cancel",
+                        key=f"cancel_income_{income.id}"
+                    ):
+
+                        st.session_state.pop(
+                            confirmation_key,
+                            None
+                        )
+
+                        st.rerun()
 
     else:
 
@@ -506,7 +577,9 @@ elif page == "Bills":
 
             with st.container(border=True):
 
-                col1, col2, col3 = st.columns(3)
+                col1, col2, col3, col4 = st.columns(
+                    [2, 1, 2, 1]
+                )
 
                 col1.write(f"**{bill.name}**")
                 col2.write(format_money(bill.amount))
@@ -515,9 +588,78 @@ elif page == "Bills":
                     f"First due: {bill.first_due_date}"
                 )
 
+                col4.write("")
+
                 st.caption(
                     f"Recurrence: {bill.recurrence}"
                 )
+
+                confirmation_key = (
+                    f"confirm_delete_bill_{bill.id}"
+                )
+
+                if not st.session_state.get(
+                    confirmation_key, False
+                ):
+
+                    if st.button(
+                        "Delete",
+                        key=f"delete_bill_{bill.id}",
+                        type="secondary"
+                    ):
+
+                        st.session_state[confirmation_key] = True
+                        st.rerun()
+
+                else:
+
+                    st.warning(
+                        f"Are you sure you want to delete "
+                        f"'{bill.name}'?"
+                    )
+
+                    st.caption(
+                        "Deleting this bill also removes its "
+                        "saved payment history and manual allocations."
+                    )
+
+                    confirm_col, cancel_col = st.columns(2)
+
+                    if confirm_col.button(
+                        "Confirm Delete",
+                        key=f"confirm_bill_{bill.id}",
+                        type="primary"
+                    ):
+
+                        deleted = repository.delete_bill(
+                            bill.id
+                        )
+
+                        st.session_state.pop(
+                            confirmation_key,
+                            None
+                        )
+
+                        if deleted:
+                            st.success("Bill deleted!")
+                        else:
+                            st.error(
+                                "This bill could not be found."
+                            )
+
+                        st.rerun()
+
+                    if cancel_col.button(
+                        "Cancel",
+                        key=f"cancel_bill_{bill.id}"
+                    ):
+
+                        st.session_state.pop(
+                            confirmation_key,
+                            None
+                        )
+
+                        st.rerun()
 
     else:
 
